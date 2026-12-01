@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimmergrove — a cozy garden game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="title-block">
+      <h1>Glimmergrove</h1>
+      <p id="season-blurb">A lantern-lit garden, three seasons of growing.</p>
+    </div>
+    <div class="top-mid">
+      <div id="coins" class="coins">40 coins</div>
+      <div id="season-name" class="season-name">Dewwake · Day 1 of 7</div>
+      <div id="calendar" class="calendar" aria-label="Season calendar"></div>
+    </div>
+    <div class="goal">
+      <div id="goal-label" class="goal-label">Season goal: 0 / 60 harvest value</div>
+      <div class="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="middle">
+    <canvas id="game" tabindex="0" aria-label="Glimmergrove garden: six by five beds. Hoe, plant, water and harvest with the tools below, or use keys 1 to 4, arrow keys and space."></canvas>
+    <aside id="panel" aria-label="Seed shop and harvest basket">
+      <h2>Garden Store</h2>
+      <p class="panel-note">Seeds and harvest. Selling earns coins; your score is harvest value, so selling never lowers it.</p>
+      <div id="inventory"></div>
+      <p class="panel-note">Matching the season's family grows +1 per watered night and sells for 25% more.</p>
+    </aside>
+  </div>
+
+  <div id="toolbar">
+    <div id="toolbelt" role="toolbar" aria-label="Tools"></div>
+    <div id="seed-picker" role="toolbar" aria-label="Seeds"></div>
+    <p id="hint" class="hint"></p>
+    <button id="next-day" type="button">Next Day</button>
+  </div>
+
+  <div id="summary" hidden>
+    <div id="summary-card" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+      <div id="summary-body"></div>
+      <div class="summary-actions">
+        <button id="summary-back" type="button">Back to Garden</button>
+        <button id="summary-again" type="button" hidden>Grow Again</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
